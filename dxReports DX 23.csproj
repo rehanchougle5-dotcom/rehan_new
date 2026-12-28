@@ -776,6 +776,12 @@
     <Compile Include="Reports\Room Setup\Room_occupancy.Designer.cs">
       <DependentUpon>Room_occupancy.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Room Setup\Room_Occupancy_blg.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\Room Setup\Room_Occupancy_blg.Designer.cs">
+      <DependentUpon>Room_Occupancy_blg.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Sales_Order\AR_SO_3.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -956,12 +962,6 @@
     </Compile>
     <Compile Include="Reports\TEST\PriceChange.Designer.cs">
       <DependentUpon>PriceChange.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Reports\TEST\test report.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reports\TEST\test report.Designer.cs">
-      <DependentUpon>test report.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\TEST\XtraReport2.cs">
       <SubType>Component</SubType>
@@ -1431,6 +1431,9 @@
     <EmbeddedResource Include="Reports\Room Setup\Room_occupancy.resx">
       <DependentUpon>Room_occupancy.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Room Setup\Room_Occupancy_blg.resx">
+      <DependentUpon>Room_Occupancy_blg.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Sales_Order\AR_SO_3.resx">
       <DependentUpon>AR_SO_3.cs</DependentUpon>
     </EmbeddedResource>
@@ -1520,9 +1523,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\TEST\PriceChange.resx">
       <DependentUpon>PriceChange.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\TEST\test report.resx">
-      <DependentUpon>test report.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\TEST\XtraReport2.resx">
       <DependentUpon>XtraReport2.cs</DependentUpon>
