@@ -373,6 +373,7 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell90 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell135 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrShape19 = new DevExpress.XtraReports.UI.XRShape();
+            this.xrSubreport1 = new DevExpress.XtraReports.UI.XRSubreport();
             this.xrTable4 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow8 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableRow10 = new DevExpress.XtraReports.UI.XRTableRow();
@@ -449,10 +450,10 @@ namespace dxReports.Reports.Sales_Quotation
             this.rpt_IsDetailedReport = new DevExpress.XtraReports.UI.CalculatedField();
             this.calculatedField1 = new DevExpress.XtraReports.UI.CalculatedField();
             this.DocEntry = new DevExpress.XtraReports.Parameters.Parameter();
+            this.isArabic = new DevExpress.XtraReports.Parameters.Parameter();
             this.DocNum = new DevExpress.XtraReports.Parameters.Parameter();
             this.QNO = new DevExpress.XtraReports.Parameters.Parameter();
             this.sqlDataSource2 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.xrSubreport1 = new DevExpress.XtraReports.UI.XRSubreport();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable18)).BeginInit();
@@ -833,7 +834,7 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell113.Text = "xrTableCell38";
             this.xrTableCell113.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell113.TextFormatString = "{0:N2}";
-            this.xrTableCell113.Weight = 19.525497066613056D;
+            this.xrTableCell113.Weight = 15.731061086006816D;
             // 
             // xrTableCell115
             // 
@@ -845,7 +846,7 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell115.Text = "xrTableCell40";
             this.xrTableCell115.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell115.TextFormatString = "{0:N2}";
-            this.xrTableCell115.Weight = 19.525498218491677D;
+            this.xrTableCell115.Weight = 16.384817471213779D;
             // 
             // xrTableCell116
             // 
@@ -857,36 +858,35 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell116.Text = "xrTableCell41";
             this.xrTableCell116.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell116.TextFormatString = "{0:N2}";
-            this.xrTableCell116.Weight = 25.731304843070383D;
+            this.xrTableCell116.Weight = 16.987061370106119D;
             // 
             // xrTableCell117
             // 
             this.xrTableCell117.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[LineDiscPer]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:0.##}% - {1:N2}\', [LineDiscPer], [NetPrice])")});
             this.xrTableCell117.Multiline = true;
             this.xrTableCell117.Name = "xrTableCell117";
             this.xrTableCell117.StylePriority.UseTextAlignment = false;
             this.xrTableCell117.Text = "xrTableCell43";
             this.xrTableCell117.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell117.TextFormatString = "{0:N0} %";
-            this.xrTableCell117.Weight = 19.525498381006468D;
+            this.xrTableCell117.Weight = 27.977135123119723D;
             // 
             // xrTableCell119
             // 
             this.xrTableCell119.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[NetPrice]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:0.##}% - {1:n2}\', [LineTaxPrcnt], [LineNetAmount] * [LineTaxPrcn" +
+                    "t] / 100)")});
             this.xrTableCell119.Multiline = true;
             this.xrTableCell119.Name = "xrTableCell119";
             this.xrTableCell119.StylePriority.UseTextAlignment = false;
             this.xrTableCell119.Text = "xrTableCell119";
             this.xrTableCell119.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell119.TextFormatString = "{0:N2}";
-            this.xrTableCell119.Weight = 25.731305141449845D;
+            this.xrTableCell119.Weight = 32.959028600184986D;
             // 
             // xrTableCell118
             // 
             this.xrTableCell118.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[LineNetAmount]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[LineGrossAmount]")});
             this.xrTableCell118.Multiline = true;
             this.xrTableCell118.Name = "xrTableCell118";
             this.xrTableCell118.StylePriority.UseTextAlignment = false;
@@ -3574,7 +3574,6 @@ namespace dxReports.Reports.Sales_Quotation
             // 
             this.SubBand20.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
             this.xrSubreport1});
-            this.SubBand20.HeightF = 100F;
             this.SubBand20.KeepTogether = true;
             this.SubBand20.Name = "SubBand20";
             // 
@@ -4685,6 +4684,16 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrShape19.StylePriority.UseBorders = false;
             this.xrShape19.StylePriority.UseForeColor = false;
             // 
+            // xrSubreport1
+            // 
+            this.xrSubreport1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.xrSubreport1.Name = "xrSubreport1";
+            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_Currency", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.DocCurr"));
+            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_ReportCode", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.ReportCode_1"));
+            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_ReportLanguage", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.ReportLanguage"));
+            this.xrSubreport1.ReportSource = new dxReports.Reports.Bank_Details.Bank_Details_2();
+            this.xrSubreport1.SizeF = new System.Drawing.SizeF(790F, 99.99998F);
+            // 
             // xrTable4
             // 
             this.xrTable4.LocationFloat = new DevExpress.Utils.PointFloat(0F, 44.00005F);
@@ -4867,7 +4876,7 @@ namespace dxReports.Reports.Sales_Quotation
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "/*([IsDetailedReport] = \'Y\' And ([ReportLanguage] = \'EA\' OR [ReportLanguage] = \'E" +
                     "N\'))\n*/\n\n([IsDetailedReport] = \'Y\' And ([ReportLanguage] = \'EA\' OR [ReportLangua" +
                     "ge] = \'EN\'))\n")});
-            this.SubBand27.HeightF = 25F;
+            this.SubBand27.HeightF = 35.83333F;
             this.SubBand27.Name = "SubBand27";
             // 
             // SubBand28
@@ -4878,7 +4887,7 @@ namespace dxReports.Reports.Sales_Quotation
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "/*([IsDetailedReport] = \'Y\' And ([ReportLanguage] = \'EA\' OR [ReportLanguage] = \'A" +
                     "R\'))\n*/\n\n([IsDetailedReport] = \'Y\' And ([ReportLanguage] = \'EA\' OR [ReportLangua" +
                     "ge] = \'AR\'))\n")});
-            this.SubBand28.HeightF = 25F;
+            this.SubBand28.HeightF = 36.66667F;
             this.SubBand28.Name = "SubBand28";
             // 
             // SubBand29
@@ -5169,12 +5178,12 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTable8.Borders = DevExpress.XtraPrinting.BorderSide.None;
             this.xrTable8.Font = new DevExpress.Drawing.DXFont("calibri", 8F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTable8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(63)))), ((int)(((byte)(88)))));
-            this.xrTable8.LocationFloat = new DevExpress.Utils.PointFloat(0.2456847F, 0F);
+            this.xrTable8.LocationFloat = new DevExpress.Utils.PointFloat(0.2457682F, 0F);
             this.xrTable8.Name = "xrTable8";
             this.xrTable8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
             this.xrTable8.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRow20});
-            this.xrTable8.SizeF = new System.Drawing.SizeF(783.8725F, 25F);
+            this.xrTable8.SizeF = new System.Drawing.SizeF(783.8724F, 35.83333F);
             this.xrTable8.StylePriority.UseBackColor = false;
             this.xrTable8.StylePriority.UseBorderColor = false;
             this.xrTable8.StylePriority.UseBorders = false;
@@ -5227,7 +5236,7 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell104.StylePriority.UseTextAlignment = false;
             this.xrTableCell104.Text = "UoM";
             this.xrTableCell104.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell104.Weight = 0.97976259339908656D;
+            this.xrTableCell104.Weight = 0.78579148327867032D;
             // 
             // xrTableCell105
             // 
@@ -5236,41 +5245,41 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell105.StylePriority.UseTextAlignment = false;
             this.xrTableCell105.Text = "Qty";
             this.xrTableCell105.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell105.Weight = 0.97976303163970613D;
+            this.xrTableCell105.Weight = 0.82216384588016389D;
             // 
             // xrTableCell106
             // 
             this.xrTableCell106.Multiline = true;
             this.xrTableCell106.Name = "xrTableCell106";
             this.xrTableCell106.StylePriority.UseTextAlignment = false;
-            this.xrTableCell106.Text = "Price Before Disc";
+            this.xrTableCell106.Text = "Price";
             this.xrTableCell106.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell106.Weight = 1.2911598759025604D;
+            this.xrTableCell106.Weight = 0.85238478050269084D;
             // 
             // xrTableCell108
             // 
             this.xrTableCell108.Multiline = true;
             this.xrTableCell108.Name = "xrTableCell108";
             this.xrTableCell108.StylePriority.UseTextAlignment = false;
-            this.xrTableCell108.Text = "Disc %";
+            this.xrTableCell108.Text = "Disc % \r\n Price After Disc";
             this.xrTableCell108.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell108.Weight = 0.97976603254718619D;
+            this.xrTableCell108.Weight = 1.4038524875303284D;
             // 
             // xrTableCell110
             // 
             this.xrTableCell110.Multiline = true;
             this.xrTableCell110.Name = "xrTableCell110";
             this.xrTableCell110.StylePriority.UseTextAlignment = false;
-            this.xrTableCell110.Text = "Price After Disc";
+            this.xrTableCell110.Text = "VAT %  \r\nVAT Amount";
             this.xrTableCell110.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell110.Weight = 1.2911568620947138D;
+            this.xrTableCell110.Weight = 1.6574157983913997D;
             // 
             // xrTableCell111
             // 
             this.xrTableCell111.Multiline = true;
             this.xrTableCell111.Name = "xrTableCell111";
             this.xrTableCell111.StylePriority.UseTextAlignment = false;
-            this.xrTableCell111.Text = "Total Amount";
+            this.xrTableCell111.Text = "Gross Amount";
             this.xrTableCell111.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCell111.Weight = 1.3399621809941282D;
             // 
@@ -5281,12 +5290,12 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTable14.Borders = DevExpress.XtraPrinting.BorderSide.None;
             this.xrTable14.Font = new DevExpress.Drawing.DXFont("calibri", 8F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTable14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(63)))), ((int)(((byte)(88)))));
-            this.xrTable14.LocationFloat = new DevExpress.Utils.PointFloat(0.2456847F, 0F);
+            this.xrTable14.LocationFloat = new DevExpress.Utils.PointFloat(0.2457682F, 0F);
             this.xrTable14.Name = "xrTable14";
             this.xrTable14.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
             this.xrTable14.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRow39});
-            this.xrTable14.SizeF = new System.Drawing.SizeF(783.8725F, 25F);
+            this.xrTable14.SizeF = new System.Drawing.SizeF(783.8724F, 36.66667F);
             this.xrTable14.StylePriority.UseBackColor = false;
             this.xrTable14.StylePriority.UseBorderColor = false;
             this.xrTable14.StylePriority.UseBorders = false;
@@ -5341,7 +5350,7 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell156.StylePriority.UseTextAlignment = false;
             this.xrTableCell156.Text = "وحدة القياس";
             this.xrTableCell156.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell156.Weight = 0.97976259339908656D;
+            this.xrTableCell156.Weight = 0.785792426700917D;
             // 
             // xrTableCell157
             // 
@@ -5350,34 +5359,34 @@ namespace dxReports.Reports.Sales_Quotation
             this.xrTableCell157.StylePriority.UseTextAlignment = false;
             this.xrTableCell157.Text = "الكمية";
             this.xrTableCell157.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell157.Weight = 0.97976303163970613D;
+            this.xrTableCell157.Weight = 0.82216073813629253D;
             // 
             // xrTableCell158
             // 
             this.xrTableCell158.Multiline = true;
             this.xrTableCell158.Name = "xrTableCell158";
             this.xrTableCell158.StylePriority.UseTextAlignment = false;
-            this.xrTableCell158.Text = "السعر قبل الخصم";
+            this.xrTableCell158.Text = "السعر";
             this.xrTableCell158.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell158.Weight = 1.2911598759025604D;
+            this.xrTableCell158.Weight = 0.852386453480912D;
             // 
             // xrTableCell159
             // 
             this.xrTableCell159.Multiline = true;
             this.xrTableCell159.Name = "xrTableCell159";
             this.xrTableCell159.StylePriority.UseTextAlignment = false;
-            this.xrTableCell159.Text = " (%) الخصم";
+            this.xrTableCell159.Text = "الخصم (%)\r\n السعر بعد الخصم";
             this.xrTableCell159.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell159.Weight = 0.97976603254718619D;
+            this.xrTableCell159.Weight = 1.403855642654193D;
             // 
             // xrTableCell160
             // 
             this.xrTableCell160.Multiline = true;
             this.xrTableCell160.Name = "xrTableCell160";
             this.xrTableCell160.StylePriority.UseTextAlignment = false;
-            this.xrTableCell160.Text = "السعر بعد الخصم";
+            this.xrTableCell160.Text = "نسبةالضريبة (%) \r\nمبلغ الضريبة";
             this.xrTableCell160.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
-            this.xrTableCell160.Weight = 1.2911568620947138D;
+            this.xrTableCell160.Weight = 1.6574131346109386D;
             // 
             // xrTableCell161
             // 
@@ -5477,6 +5486,13 @@ namespace dxReports.Reports.Sales_Quotation
             this.DocEntry.Type = typeof(int);
             this.DocEntry.ValueInfo = "0";
             // 
+            // isArabic
+            // 
+            this.isArabic.Description = "isArabic";
+            this.isArabic.Name = "isArabic";
+            this.isArabic.Type = typeof(bool);
+            this.isArabic.ValueInfo = "False";
+            // 
             // DocNum
             // 
             this.DocNum.Name = "DocNum";
@@ -5512,16 +5528,6 @@ namespace dxReports.Reports.Sales_Quotation
             storedProcQuery2});
             this.sqlDataSource2.ResultSchemaSerializable = resources.GetString("sqlDataSource2.ResultSchemaSerializable");
             // 
-            // xrSubreport1
-            // 
-            this.xrSubreport1.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.xrSubreport1.Name = "xrSubreport1";
-            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_Currency", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.DocCurr"));
-            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_ReportCode", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.ReportCode"));
-            this.xrSubreport1.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("sr_ReportLanguage", null, "AMG_TRD_UAE_RPT_SALES_QUOTATION.ReportLanguage"));
-            this.xrSubreport1.ReportSource = new dxReports.Reports.Bank_Details.Bank_Details_2();
-            this.xrSubreport1.SizeF = new System.Drawing.SizeF(790F, 100F);
-            // 
             // SQ_2
             // 
             this.Bands.AddRange(new DevExpress.XtraReports.UI.Band[] {
@@ -5550,9 +5556,11 @@ namespace dxReports.Reports.Sales_Quotation
             this.PageWidth = 827;
             this.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4;
             this.ParameterPanelLayoutItems.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
-            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.DocEntry, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.DocEntry, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.isArabic, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
             this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
             this.DocEntry,
+            this.isArabic,
             this.DocNum,
             this.QNO});
             this.StyleSheet.AddRange(new DevExpress.XtraReports.UI.XRControlStyle[] {
@@ -5902,6 +5910,7 @@ namespace dxReports.Reports.Sales_Quotation
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell90;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell135;
         private DevExpress.XtraReports.UI.SubBand SubBand20;
+        private DevExpress.XtraReports.UI.XRSubreport xrSubreport1;
         private DevExpress.XtraReports.UI.ReportFooterBand ReportFooter;
         private DevExpress.XtraReports.UI.XRTable xrTable4;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow8;
@@ -5981,9 +5990,9 @@ namespace dxReports.Reports.Sales_Quotation
         private DevExpress.XtraReports.UI.CalculatedField rpt_IsDetailedReport;
         private DevExpress.XtraReports.UI.CalculatedField calculatedField1;
         private DevExpress.XtraReports.Parameters.Parameter DocEntry;
+        private DevExpress.XtraReports.Parameters.Parameter isArabic;
         private DevExpress.XtraReports.Parameters.Parameter DocNum;
         private DevExpress.XtraReports.Parameters.Parameter QNO;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource2;
-        private DevExpress.XtraReports.UI.XRSubreport xrSubreport1;
     }
 }
